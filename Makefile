@@ -1,5 +1,5 @@
 setup:
-	pip3 install gunicorn, flask
+	pip3 install Django
 
 debug:
 	python3 wsgi.py
