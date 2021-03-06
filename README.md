@@ -28,3 +28,4 @@ Don't know figuring it out😅
 - https://www.okta.com/identity-101/saml-vs-oauth/#:~:text=SAML%20vs.-,OAuth%3A%20Comparison%20and%20Differences,SAML)%20is%20an%20authentication%20process.&text=Both%20applications%20can%20be%20used,be%20specific%20to%20an%20application
 - https://www.secureauth.com/blog/an-introduction-to-saml-security-assertion-markup-language/
 - https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2
+- https://www.digitalocean.com/community/tutorials/how-to-deploy-django-to-app-platform
