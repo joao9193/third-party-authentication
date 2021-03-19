@@ -29,3 +29,12 @@ Don't know figuring it out😅
 - https://www.secureauth.com/blog/an-introduction-to-saml-security-assertion-markup-language/
 - https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2
 - https://www.digitalocean.com/community/tutorials/how-to-deploy-django-to-app-platform
+
+- https://www.youtube.com/watch?v=tUqUdu0Sjyc
+- https://www.b-list.org/weblog/2006/jun/06/django-tips-extending-user-model/
+
+- https://docs.djangoproject.com/en/dev/topics/auth/customizing/#extending-the-existing-user-model
+
+- https://github.com/wsvincent/django-custom-user-model
+- https://www.caktusgroup.com/blog/2019/04/26/how-switch-custom-django-user-model-mid-project/#:~:text=You%20can%20rename%20it%20later%20if%20you%20like.&text=You%20should%20end%20up%20with,%2Fmigrations%2F0001_initial.py.&text=If%20you're%20using%20an,that%20holds%20your%20user%20model.
+- https://overiq.com/django-1-10/django-creating-users-using-usercreationform/#:~:text=Here%20we%20are%20defining%20four,default%20widget%20of%20the%20field.
