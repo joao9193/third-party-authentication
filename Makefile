@@ -4,6 +4,7 @@ setup:
 	
 	.venv/bin/pip3 install -r requirements.txt
 
+
 source:
 	@echo .venv/bin/activate
 debug:
