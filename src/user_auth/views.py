@@ -1,21 +1,39 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm
+from .forms import RegistrationForm
 
 def signup(request):
     if request.user.is_authenticated:
-        return redirect('/')
+        return redirect('/admin')
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = RegistrationForm(request.POST)
         if form.is_valid():
             form.save()
-            username = form.cleaned_data.get('username')
-            password = form.cleaned_data.get('password1')
-            user = authenticate(username=username, password=password)
+            email = form.cleaned_data.get('email')
+            raw_password = form.cleaned_data.get('password1')
+            user = authenticate(email=email, password=raw_password)
             login(request, user)
-            return redirect('/')
+            return redirect('/admin')
         else:
-            return render(request, 'signup.html', {'form': form})
+            return render(request, 'login.html', {'form': form, 'lform': AuthenticationForm()})
     else:
-        form = UserCreationForm()
-        return render(request, 'signup.html', {'form': form})
+        form    = RegistrationForm()
+        lform   = AuthenticationForm()
+        return render(request, 'login.html', {'form': form, 'lform': lform})
+
+
+def auth_login(request):
+    if request.user.is_authenticated:
+        return redirect('/')
+    if request.method == 'POST':
+        # form = AuthenticationForm(request.POST)
+        email = request.POST['email']
+        password = request.POST['password']
+        user = authenticate(request, email=email, password=password)
+        print(user)
+        if user is not None:
+            login(request, user)
+            return redirect('/admin')
+        else:
+            return redirect('/') #render(request, 'login.html')

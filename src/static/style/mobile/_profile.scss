@@ -1,0 +1,26 @@
+@media (max-width:1000px){
+    .profile-wrapper{
+        .title{
+            // display: none;
+            .logo{
+                p{
+                    // display: none;
+                }
+            }
+            p{
+                // display: none; 
+            }
+        }
+    }
+    .first-half{
+        .profile-pic{
+            margin-top: 3rem;
+        }
+        .about{
+            display: none;
+        }
+    }
+    .second-half{
+        margin-top: 2rem;
+    }
+}

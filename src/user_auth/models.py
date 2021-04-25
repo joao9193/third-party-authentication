@@ -10,8 +10,8 @@ from .manager import CustomUserManager
 
 # Create your models here.
 class User(AbstractBaseUser, PermissionsMixin):
-    fname           = models.TextField()
-    lname           = models.TextField()
+    fname           = models.TextField(max_length=20)
+    lname           = models.TextField(max_length=20)
     email           = models.EmailField(_('email address'), unique=True, max_length= 60)
     username        = models.CharField(max_length=30, unique=True)
     verified        = models.BooleanField(default=False)
@@ -26,7 +26,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_joined     = models.DateTimeField(_('date joined'),  default = timezone.now)
     
 
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD  = 'email'
     REQUIRED_FIELDS = ['username','fname','lname']
 
     objects = CustomUserManager()
