@@ -38,8 +38,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'graphene_django',
     #custom app
-    "user_auth"
+    "user_auth",
+    "api"
+
 ]
 
 MIDDLEWARE = [
@@ -126,3 +129,8 @@ STATIC_URL = '/static/'
 
 ## Custom Auth model
 AUTH_USER_MODEL = 'user_auth.User'
+
+
+GRAPHENE = {
+    "SCHEMA": "api.schema.schema"
+}
