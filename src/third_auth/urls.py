@@ -15,11 +15,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from user_auth.views import signup, auth_login
+from user_auth.views import logout_view, signup, auth_login, profile
 from graphene_django.views import GraphQLView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', signup, name='Home'),
     path('login/', auth_login),
+    path('u/',profile),
+    path('logout/', logout_view),
     path('graphql', GraphQLView.as_view(graphiql=True)),
 ]

@@ -1,37 +1,33 @@
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-    <link href="./static/style/main.css" rel="stylesheet">
-</head>
-
-<body>
-
+{% block content %}
     <div class="profile-wrapper">
         <div class="title container">
             <div class="logo">
-                <img src="./static/img/darkmode.png" alt="">
+                <img src="/static/img/darkmode.png" alt="">
                 <p>Third Party Authentication</p>
             </div>
-            <p class="user">You are logged in as : <span class="username">ABCSSD</span> </p>
+            <div class="user-info">
+                <p class="user">You are logged in as : <span class="username">{{user.username}}</span> </p>      
+                <form action="/logout/" method="POST">
+                    {% csrf_token %}
+                    <button class="btn btn-md">Logout</button>
+                </form>
+            </div>
+
         </div>
             <div class="container main-container">
                 <div class="row">
                     <div class="col-lg-3 col-sm-12">
                         <div class="first-half">
                             <div class="profile-pic d-flex justify-content-center">
-                                <img src="./static/img/placeholder.png"/>
+                                <img src="/static/img/placeholder.png"/>
                             </div>
                             <div class="about">
                                 <div class="card about-card">
                                     <div class="card-body">
-                                        <p><strong>John doe</strong></p>
-                                        <p><span class="email">abcd@xyz.com</span></p>
+                                        <p><strong>{{user.fname}} {{user.lname}}</strong></p>
+                                        <p><span class="email">{{user.email}}</span></p>
                                     </div>
                                     
                                 </div>
@@ -46,10 +42,10 @@
                                 </div>
                                 <div class="card-body sum-card">
                                     <div class="personal">
-                                        <p>Name: abc def</p>
-                                        <p>Email: abc def</p>
-                                        <p>Contact Number: abc def</p>
-                                        <p>Password: ----- </p>      
+                                        <p>Name: {{user.fname}} {{user.lname}}</p>
+                                        <p>Email: {{user.email}}</p>
+                                        <!-- <</p> -->
+                                        <p>Password: •••••••••</p>      
                                     </div>
                                 </div>
             
@@ -106,10 +102,4 @@
     </div>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous">
-    </script>
-
-</body>
-
-</html>
+{% endblock %}
