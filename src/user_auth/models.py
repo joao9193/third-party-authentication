@@ -1,5 +1,4 @@
 from django.db import models
-from django.db.models.fields import json
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import PermissionsMixin
@@ -15,8 +14,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     email           = models.EmailField(_('email address'), unique=True, max_length= 60)
     username        = models.CharField(max_length=30, unique=True)
     verified        = models.BooleanField(default=False)
-    display         = models.ImageField()
-    accounts        = models.JSONField(default = dict)
+    display         = models.ImageField(upload_to='images/')
+    accounts        = models.JSONField(default = dict,null=True, blank=True)
 
 
     is_superuser    = models.BooleanField(default = False)

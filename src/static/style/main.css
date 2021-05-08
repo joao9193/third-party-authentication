@@ -453,7 +453,6 @@
 .profile-wrapper .main-container .first-half .profile-pic img {
   width: 60%;
   border-radius: 50%;
-  border: solid 7px #3795DA;
 }
 
 .profile-wrapper .main-container .first-half .about {
@@ -487,6 +486,53 @@
   margin-bottom: 0.6rem;
   font-size: 0.8em;
   color: darkgray;
+}
+
+.profile-wrapper #dpButton, .profile-wrapper #dpDelButton {
+  background-color: transparent;
+  margin-top: 2rem;
+  color: #CDDCE1;
+  border: #CDDCE1 2px solid;
+  font-weight: bold;
+  border-radius: 2.5cm;
+}
+
+.profile-wrapper #dpButton:hover, .profile-wrapper #dpDelButton:hover {
+  background-color: #CDDCE1;
+  color: #323446;
+}
+
+.profile-wrapper #dpButton:focus, .profile-wrapper #dpDelButton:focus {
+  outline: none;
+}
+
+.profile-wrapper #dpDelButton {
+  margin-top: 1rem;
+  border-color: red;
+  color: red;
+}
+
+.profile-wrapper #dpDelButton:hover {
+  background-color: red;
+  color: white;
+}
+
+.profile-wrapper #newDp {
+  background-color: transparent;
+  margin-top: 2rem;
+  color: #CDDCE1;
+  border: #CDDCE1 2px solid;
+  padding: 1rem 0.5rem;
+  border-radius: 1rem;
+}
+
+.profile-wrapper #newDp:hover {
+  background-color: #CDDCE1;
+  color: #323446;
+}
+
+.profile-wrapper #newDp:focus {
+  outline: none;
 }
 
 @media (max-width: 1000px) {

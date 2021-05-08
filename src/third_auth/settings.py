@@ -128,6 +128,12 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [Path.joinpath(BASE_DIR,"static")]
 
+
+##Media
+
+MEDIA_ROOT =  Path.joinpath(BASE_DIR, 'media')
+MEDIA_URL = '/media/'
+
 ## Custom Auth model
 AUTH_USER_MODEL = 'user_auth.User'
 

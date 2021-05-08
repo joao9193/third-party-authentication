@@ -21,7 +21,47 @@
                     <div class="col-lg-3 col-sm-12">
                         <div class="first-half">
                             <div class="profile-pic d-flex justify-content-center">
+                                {% if user.display %}
+                                <img src="{{user.display.url}}"/>
+                                {% else %}
                                 <img src="/static/img/placeholder.png"/>
+                                {% endif %}
+                            </div>
+                            <!-- Button trigger modal -->
+                            <button type="button" id="dpButton" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dpUpdate">
+                                Update Profile Picture
+                            </button>
+                            {% if user.display %}
+                            <form action="/delDp/" method="post">
+                                {% csrf_token %}
+                                <button type="submit" id="dpDelButton" class = 'btn btn-primary'>
+                                    Delete Profile Picture
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="dpUpdate" tabindex="-1" aria-labelledby="dpUpdateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="dpUpdateLabel">Update Profile Picture</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <form action="/changeDp/" method="post" enctype='multipart/form-data'>
+                                    <div class="modal-body">
+                                        {% csrf_token %}
+                                        <input type="file" name='display' id='display' required>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-outline-primary" >Save changes</button>
+                                        <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                    
+                                    
+                                </form>
+                                </div>
+                                </div>
                             </div>
                             <div class="about">
                                 <div class="card about-card">
@@ -42,10 +82,11 @@
                                 </div>
                                 <div class="card-body sum-card">
                                     <div class="personal">
-                                        <p>Name: {{user.fname}} {{user.lname}}</p>
-                                        <p>Email: {{user.email}}</p>
-                                        <!-- <</p> -->
-                                        <p>Password: •••••••••</p>      
+                                        <p><b>Name:</b>  {{user.fname}} {{user.lname}}</p>
+                                        <p><b>Email:</b>  {{user.email}}</p>
+                                        <p><b>Password:</b>  •••••••••</p>  
+                                        <p><b>Joined 3A on :  </b>{{user.date_joined}}</p>
+                                        <p><b>Last login :</b>  {{user.last_login}}  </p>  
                                     </div>
                                 </div>
             
@@ -69,30 +110,6 @@
                                         </span>
                                     </div>
                                 </div>
-                                <!-- <ul class="list-group">
-                                    <li class="list-group-item">
-                                        <div class="logo">
-            
-                                        </div>
-                                        <div class="site-name">
-                                            <p class="name">Bookworm Inc.</p>
-                                            <span class="last-visited">
-                                                Last Visited: XYZ
-                                            </span>
-                                        </div>
-                                    </li>
-                                    <li class="list-group-item">
-                                        <div class="logo">
-            
-                                        </div>
-                                        <div class="site-name">
-                                            <p class="name">Bookworm Inc.</p>
-                                            <span class="last-visited">
-                                                Last Visited: XYZ
-                                            </span>
-                                        </div>
-                                    </li>
-                                </ul> -->
              
                             </div>
                         </div>

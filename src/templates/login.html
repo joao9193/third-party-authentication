@@ -182,10 +182,6 @@
                         <label for="password" class="form-label">Password: </label>
                         <input name="password" id="password" type="password">
                     </div>
-                    <div class="remember-switch">
-                        <label for="session" id="session" class="form-label">Remember me</label>
-                        <input id="session" name="session" type="checkbox">
-                    </div>
                     <button class="login-btn">Login</button>
                     <p class="sign-up">Not a member? <a href="" data-bs-toggle="modal" data-bs-target="#signup">Sign Up</a> </p>
                 </form>
@@ -197,6 +193,7 @@
 </div>
 
 <!-- Modal -->
+
 <div class="modal fade" id="signup" tabindex="-1" aria-labelledby="signupLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
@@ -207,41 +204,6 @@
             <div class="modal-body">
                 <form method="POST" class="signupForm">
                     {% csrf_token %}
-                    <!-- <div class="row">
-                        <div class="col-lg-6 col-sm-12 ms-auto">
-                            <div>
-                                <label for="user[fname]" class="form-label">First Name</label>
-                                <input type="text" class="form-control" id="user[fname]" required>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-sm-12 ms-auto">
-                            <div>
-                                <label for="user[lname]" class="form-label">Last Name</label>
-                                <input type="text" class="form-control" id="user[lname]" required>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="mb-3">
-                        <label for="user[email]" class="form-label">Email address</label>
-                        <input type="email" class="form-control" id="user[email]" aria-describedby="emailHelp"
-                            required>
-                        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="user[password]" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="user[password]" aria-describedby="passHelp"
-                            required>
-                        <div id="passHelp" class="form-text">Use 8-10 alphanumeric characters</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="user[cpassword]" class="form-label">Confirm Password</label>
-                        <input type="password" class="form-control" id="user[cpassword]" required>
-                    </div> -->
-     
                     
                     {% for field in form %}
                     <div class="mb-3">
@@ -254,7 +216,7 @@
                         {% endif %}
                         {% for error in field.errors %}
                         <p style="color: red">{{ error }}</p>
-                        {% endfor %}
+                    {% endfor %}
                     </div>
                     <!-- <p>
                         {{ field.label_tag }}<br>
@@ -273,6 +235,20 @@
         </div>
     </div>
 </div>
+
+{% if form.errors %}
+<script type="text/javascript">
+
+    window.addEventListener('load', function() {
+        var myModal = new bootstrap.Modal(document.getElementById('signup'),{
+        keyboard: false
+    });
+    myModal.show()
+    });
+
+</script>
+{% endif %}
+
 
 {% endblock %}
 
