@@ -1,6 +1,7 @@
 import graphene
 from graphene_django import DjangoObjectType, DjangoListField
-# from .model import HandShake, Hug
+from .model import Connection, User
+
 import graphene
 from graphene_django.types import DjangoObjectType, ObjectType
 
@@ -19,7 +20,7 @@ class HandShake(ObjectType):
 
 class DataRequest(DjangoObjectType):
     class Meta:
-        # model = User Model, @Prathmesh
+        model = User
 class Query(ObjectType):
     handshake = graphene.Field(HandShake, domain=graphene.String())
     request = graphene.Field(DataRequest, token=graphene.String())
