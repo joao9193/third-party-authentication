@@ -28,7 +28,7 @@ urlpatterns = [
     path('changeDp/',profilePic),
     path('delDp/',delDp),
     path('logout/', logout_view),
-    path('graphql', GraphQLView.as_view(graphiql=True)),
+    path('graphql/', GraphQLView.as_view(graphiql=True)),
 ]
 
 
