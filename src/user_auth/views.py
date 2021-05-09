@@ -52,8 +52,9 @@ def profilePic(request):
         image = request.FILES['display']
         request.user.display = image
         request.user.save()
-        def crop_center(pil_img, crop_width, crop_height):
+        def crop_center(pil_img):
             img_width, img_height = pil_img.size
+            crop_height = crop_width = min([img_height, img_height])
             return pil_img.crop(((img_width - crop_width) // 2,
                                 (img_height - crop_height) // 2,
                                 (img_width + crop_width) // 2,
@@ -61,7 +62,7 @@ def profilePic(request):
         with Image.open(request.user.display.path) as im:
             size = 300,300
             im.resize(size)
-            im = crop_center(im,300,300)
+            im = crop_center(im)
             im.save(request.user.display.path)
         request.user.display = image
         return redirect('/u')
