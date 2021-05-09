@@ -1,10 +1,8 @@
 from django.db import models
 
-# Create your models here.
 
-class HandShake(models.Model):
-    pass
-
-
-class Hug(models.Model):
-    pass
+class Connection(models.Model):
+    # user = Foreign Key for User model @Prathmesh
+    token = models.BinaryField(max_length=512)
+    domain = models.URLField()
+    permission = models.JSONField() # @Prathmesh
