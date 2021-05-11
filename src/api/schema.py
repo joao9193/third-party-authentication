@@ -25,3 +25,15 @@ class Query(ObjectType):
     handshake = graphene.Field(HandShake, domain=graphene.String())
     request = graphene.Field(DataRequest, token=graphene.String())
     # Resolver For Data Request
+
+    def resolve_handshake(root, info, domain):
+        """
+        Returns token or redirect depending on the user's state
+        """
+        pass
+    def resolve_request(root, info, token):
+        """
+        Return The Modified user model to the client website, according the the permissions
+
+        """
+        pass
