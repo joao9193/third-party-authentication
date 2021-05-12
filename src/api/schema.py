@@ -10,6 +10,10 @@ import random
 def keygen(size):
 	return hex(random.getrandbits(size))[2:]
 
+
+
+
+
 class HandShake(ObjectType):
     """
     Objective:
@@ -26,7 +30,7 @@ class HandShake(ObjectType):
 class DataRequest(DjangoObjectType):
     class Meta:
         model = User
-        fields = ('fname', 'lname', 'email', 'username')
+        fields = ['fname', 'lname', 'email', 'username']
 class Query(ObjectType):
     handshake = graphene.Field(HandShake, domain=graphene.String())
     request = graphene.Field(DataRequest, token=graphene.String())
@@ -40,10 +44,14 @@ class Query(ObjectType):
                    
         if user.is_authenticated:
             try:
+                print(user)
                 con = Connection.objects.get(user=user, domain=domain)
                 return HandShake(token=con.token)
             except ObjectDoesNotExist:
-                permlink = PermissionLink.objects.create(link=f'/permlink/{keygen(256)}', domain=domain, user=user)
+                try:
+                    permlink = PermissionLink.objects.get(user=user, domain=domain)
+                except:
+                    permlink = PermissionLink.objects.create(link=f'/permlink/{keygen(256)}', domain=domain, user=user)
                 return HandShake(token='', redirect=permlink.link)
         else:
             return HandShake(token="", redirect=red('/'))
@@ -57,7 +65,7 @@ class Query(ObjectType):
         user = info.context.user
         if user.is_authenticated:
 
-            con = Connection.objects.get(user=user, token=token)
+            Connection.objects.get(user=user, token=token)
             return user
         
         else:
@@ -65,3 +73,4 @@ class Query(ObjectType):
 
 
 
+schema = graphene.Schema(query=Query)
