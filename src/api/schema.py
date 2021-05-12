@@ -1,9 +1,14 @@
 import graphene
 from graphene_django import DjangoObjectType, DjangoListField
-from .model import Connection, User
-
+from api.models import Connection, User, PermissionLink
+from django.shortcuts import redirect as red
 import graphene
 from graphene_django.types import DjangoObjectType, ObjectType
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ObjectDoesNotExist
+import random
+def keygen(size):
+	return hex(random.getrandbits(size))[2:]
 
 class HandShake(ObjectType):
     """
@@ -21,6 +26,7 @@ class HandShake(ObjectType):
 class DataRequest(DjangoObjectType):
     class Meta:
         model = User
+        fields = ('fname', 'lname', 'email', 'username')
 class Query(ObjectType):
     handshake = graphene.Field(HandShake, domain=graphene.String())
     request = graphene.Field(DataRequest, token=graphene.String())
@@ -30,10 +36,32 @@ class Query(ObjectType):
         """
         Returns token or redirect depending on the user's state
         """
-        pass
+        user = info.context.user
+                   
+        if user.is_authenticated:
+            try:
+                con = Connection.objects.get(user=user, domain=domain)
+                return HandShake(token=con.token)
+            except ObjectDoesNotExist:
+                permlink = PermissionLink.objects.create(link=f'/permlink/{keygen(256)}', domain=domain, user=user)
+                return HandShake(token='', redirect=permlink.link)
+        else:
+            return HandShake(token="", redirect=red('/'))
+
+
     def resolve_request(root, info, token):
         """
         Return The Modified user model to the client website, according the the permissions
 
         """
-        pass
+        user = info.context.user
+        if user.is_authenticated:
+
+            con = Connection.objects.get(user=user, token=token)
+            return user
+        
+        else:
+            raise Exception("User not logged in!")
+
+
+
