@@ -1,26 +1,113 @@
-# Third Party Verification
-This is a server based solution for providing third party authentication for websites and application, it can also be used as a 2-factor authentication agent, for other apps.
+# Third-Party Authentication Service
 
-## Filesystem
-root
-- app.py `Here we declare all the routes or combine blueprints`
-- wsgi.py `Required for starting the server`
-- Makefile `Easy installation and execution on linux systems`
+A Django-based identity provider (IdP) that enables secure third-party authentication for web applications through GraphQL API. This service acts as a centralized authentication hub, allowing external applications to authenticate users without handling sensitive credentials directly.
 
+## Features
 
-## Functionality
-Don't know figuring it out😅
+- **Custom User Management**: Extended Django user model with profile pictures and third-party account linking
+- **GraphQL API**: Modern API interface for authentication handshake and data requests
+- **Token-based Authentication**: Secure token system for cross-domain authentication
+- **Permission Management**: Granular permission controls for third-party applications
+- **Profile Management**: User profile with image upload and management capabilities
 
-## Implementation
-### Technology to check
-- SAML
-- OAuth
+## Architecture
 
-### Workflow
-- All the authentication is processed by the identity provider
-- The original site redirects to the IdP
-- All the information is managed by the IdP provided token
-- This token must change over time and the user must be forced to login again
+### Core Components
+
+- **`src/user_auth/`**: Custom user authentication system with extended user model
+- **`src/api/`**: GraphQL API for third-party authentication services
+- **`src/third_auth/`**: Django project configuration and URL routing
+- **`src/templates/`**: Frontend templates for login and profile pages
+- **`src/static/`**: Static assets including CSS, images, and styling
+
+### Database Models
+
+- **User**: Extended authentication model with profile features
+- **Connection**: Manages active authentication tokens for third-party domains
+- **PermissionLink**: Handles permission requests for new domain connections
+
+## Quick Start
+
+### Prerequisites
+- Python 3.8+
+- Virtual environment support
+
+### Installation
+
+```bash
+# Setup virtual environment and dependencies
+make setup
+
+# Activate virtual environment
+source .venv/bin/activate
+
+# Navigate to Django project
+cd src
+
+# Run database migrations
+python manage.py makemigrations
+python manage.py migrate
+
+# Create superuser (optional)
+python manage.py createsuperuser
+
+# Start development server
+python manage.py runserver
+```
+
+### Testing
+
+```bash
+# Run all tests
+cd src && python manage.py test
+
+# Run specific test
+cd src && python manage.py test app.tests.TestClassName.test_method
+```
+
+## API Usage
+
+### Authentication Handshake
+
+Query the GraphQL endpoint at `/graphql/` with:
+
+```graphql
+query {
+  handshake(domain: "https://example.com") {
+    token
+    redirect
+  }
+}
+```
+
+### User Data Request
+
+```graphql
+query {
+  request(token: "your-token-here") {
+    fname
+    lname
+    email
+    username
+  }
+}
+```
+
+## Security Features
+
+- CSRF protection enabled
+- Secure token generation for cross-domain authentication
+- Permission-based access control for third-party applications
+- Media file handling with image processing and validation
+
+## Technology Stack
+
+- **Backend**: Django 3.1.7 with GraphQL (Graphene)
+- **Database**: SQLite (development) / PostgreSQL (production ready)
+- **Authentication**: Custom Django user model with third-party integration
+- **API**: GraphQL with Graphene-Django
+- **Frontend**: Django templates with SCSS styling
+- **Image Processing**: Pillow for profile picture management
 
 ## References
 - https://docs.oracle.com/cd/E37459_01/E37463/html/third-party-auth.html
